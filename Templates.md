@@ -43,6 +43,10 @@ The release ZIPs also ship example templates (`Multiple/Main`, `Multiple/TS-Main
 
 Templates see the C# model through Scriban's `ScriptObject.Import`, which renames members to **snake_case** (e.g. `entity.logical_name`). Renaming a model property in the code changes the name templates must use.
 
+### Enum item properties
+
+Each item in `enm.items` exposes: `name` (sanitized identifier), `value`, `label` (raw CRM label), `escaped_label` (label escaped for a C# or TypeScript string literal), `ts_key` (label as TypeScript enum key, quoted when it is not a valid identifier) and `description_xml_safe`. The built-in C# templates add `[Description("{{item.escaped_label}}")]` to every enum member. The built-in TypeScript templates emit `ts_key` instead of `name` when `info.preserve_option_set_labels` is true (config `PreserveOptionSetLabels`); custom templates keep using `item.name` unless updated.
+
 ## Output processing
 
 Rendered output goes through `RemoveEmptyLines` and multi-file output is normalized to CRLF. Custom API files are *not* post-processed, so their templates control the exact layout.
