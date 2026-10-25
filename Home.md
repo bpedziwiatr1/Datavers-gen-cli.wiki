@@ -23,5 +23,6 @@ See [Getting Started](Getting-Started) for installation and the first run.
 | [Output and Reporting](Output-and-Reporting) | Console output, log file, parallelism, performance report |
 | [Development](Development) | Building, testing, architecture, conventions, releases |
 | [Wiki Maintenance](Wiki-Maintenance) | How this wiki is kept up to date |
+| [Changelog](https://github.com/bpedziwiatr1/Datavers-gen-cli/releases) | Release notes on GitHub Releases |
 
 Source code and releases: <https://github.com/bpedziwiatr1/Datavers-gen-cli>

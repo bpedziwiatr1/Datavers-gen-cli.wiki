@@ -42,4 +42,17 @@ Core never writes to the console; everything goes through `IGenerationReporter`.
 
 ## Branching and releases
 
-Versioning uses GitVersion 6. Tests run on PRs and pushes to `develop`. Pushing a `release/x.y.z` branch builds the ZIPs and the tool package, opens a PR to `main` and publishes a GitHub Release. In Git Bash, pass `MSYS_NO_PATHCONV=1` to `dotnet-gitversion` so `/config`-style switches are not rewritten into paths.
+Versioning uses GitVersion 6. Tests run on PRs and pushes to `develop`. Pushing a `release/x.y.z` branch builds the ZIPs and the tool package, opens a PR to `main` and publishes a GitHub Release.
+
+Version format is `Major.Minor.Patch`, for example `3.0.36`:
+- Major.Minor come from the `release/x.y.z` branch name or from a plain `x.y.z` tag on `main`.
+- Patch is GitVersion's `CommitsSinceVersionSource` (commits since the version source), so it grows with every commit on the release branch.
+- `build.ps1` and `release.yml` compute it and pass `-p:Version=...` to `dotnet publish` and `dotnet pack`. ZIPs, the `.nupkg` and the release tag (`v3.0.36`) all use it, with no `-release.N` suffix.
+- `GitVersion.yml` sets `tag-prefix: ''`, so the `v<version>` tags created by the workflow are ignored as a version source (otherwise the patch counter would reset). Only plain `x.y.z` tags count.
+- To bump Major.Minor, tag a commit on `main` with the new version, for example `3.1.0`.
+
+Release requirements:
+- Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" must be enabled.
+- `main` must share history with the release branch, otherwise the PR cannot be created.
+
+In Git Bash, pass `MSYS_NO_PATHCONV=1` to `dotnet-gitversion` so `/config`-style switches are not rewritten into paths.

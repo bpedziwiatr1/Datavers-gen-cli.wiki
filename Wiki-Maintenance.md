@@ -21,3 +21,7 @@ The wiki is a separate git repository (`Datavers-gen-cli.wiki`) and is the sourc
 3. Commit and push the wiki repo separately, using the `docs:` prefix, e.g. `docs: document --no-clear option`.
 
 New pages must be linked from [Home](Home) and `_Sidebar.md`.
+
+## Changelog
+
+There is no hand-written changelog. The release workflow builds Keep-a-Changelog notes from Conventional Commit subjects and publishes them with each [GitHub Release](https://github.com/bpedziwiatr1/Datavers-gen-cli/releases), so commit subjects must be specific.
