@@ -27,10 +27,12 @@ pwsh -NoProfile -File build.ps1                   # release ZIPs + dotnet tool .
 
 ## Pipeline
 
+Steps 2-4 run in `Core/Pipeline/GenerationPipeline` (called by `GenerateCommand`, which keeps config loading, credential prompts, Ctrl+C and error rendering).
+
 1. **Config** - `dataversegen.config.json` is read into `ConfigModel` and checked by `ConfigValidation`; an empty `ConnectionString` is read from / prompted into Credential Manager (`DataverseGen-{Namespace}`).
 2. **Connect** - `DataverseConnector` wraps `ServiceClient`; validators per `AuthType` when validation is enabled.
 3. **Load metadata** - `DataverseMetadataConverter` (entities) and `DataverseCustomApiConverter` (custom APIs).
-4. **Generate** - `ScribanGenerator` branches on `TemplateEngine.Type` x `IsSingleOutput`, then writes custom API files.
+4. **Generate** - `ScribanGenerator` (a `BaseGenerator` orchestrator) delegates to `EntitiesScribanGenerator` (branches on `TemplateEngine.Type` x `IsSingleOutput`) and `CustomApiScribanGenerator` (custom API files); both render views from `Generators/Views`.
 
 Core never writes to the console; everything goes through `IGenerationReporter`. All reporters must be thread-safe because workers run in parallel.
 

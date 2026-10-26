@@ -27,7 +27,7 @@ dataversegen --log                  # full-detail log in ./dataversegen.log (ove
 dataversegen --log build\gen.log    # log to a custom path
 ```
 
-The log always contains debug entries, full stack traces and the performance report as plain text. Secrets in connection strings (`ClientSecret`, `Password`, `Secret`, `Key`, `Thumbprint`) are masked on the console and in the log.
+The log always contains debug entries, full stack traces, one `started` line per entity / custom API / file, one line per Dataverse request, and the performance report as plain text. Secrets in connection strings (`ClientSecret`, `Password`, `Secret`, `Key`, `Thumbprint`) are masked on the console and in the log.
 
 ## Parallelism
 

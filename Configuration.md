@@ -18,7 +18,7 @@ The CLI reads `dataversegen.config.json` from the current working directory (or 
 | `PreserveOptionSetLabels` | Optional, default `false`. TypeScript only: enum keys use the exact CRM option label (e.g. `"Potwierdź Zamówienie" = 1`; quoted when the label is not a valid identifier) instead of the sanitized name (`PotwierdzZamowienie`). Numeric or empty labels fall back to the sanitized name; duplicates get `_2`, `_3`. Applies to option sets and two-option fields in the built-in templates. Enabling it changes existing keys, so consumers must be updated. |
 | `TemplateName` | Template set to use. `Main` selects the built-in templates. See [Templates](Templates). |
 | `TemplateDirectoryName` | Folder name that contains project templates. |
-| `EnableConnectionStringValidation` | Validates the connection string per `AuthType`. Default `false`. |
+| `EnableConnectionStringValidation` | Validates the connection string per `AuthType`. Keys and `AuthType` values are matched ignoring case; `Integrated Security=False` requires a password. Default `false`. |
 | `ThrowOnEntityNotFound` | Throws when an entity from `Entities` is not found. Default `false`. |
 | `TemplateEngine.Name` | Template engine. Currently `scriban`. |
 | `TemplateEngine.Type` | Output type: `C#` or `ts`. |

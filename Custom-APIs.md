@@ -24,6 +24,10 @@ Custom API request wrappers are generated for both `C#` and `ts` output. There i
 
 The wrappers use the unique name as the operation name, request parameter names from metadata and `boundParameter` metadata for bound APIs. APIs with response properties also get a typed response file (C# `OrganizationResponse` subclass, TypeScript `interface`); APIs without response properties get none.
 
+### Type mapping
+
+Request parameters and response properties use the same exact mapping from the Dataverse type: `Boolean`→`bool`, `DateTime`→`DateTime`, `Decimal`→`decimal`, `Float`→`double`, `Integer`/`Picklist`→`int`, `Money`→`Money`, `Guid`→`Guid`, `String`→`string`, `StringArray`→`string[]`, `EntityReference`→`EntityReference`, `EntityCollection`→`EntityCollection`. `Entity` is `EntityReference` in requests and `Entity` in responses. Unknown types fall back to `string`.
+
 Each selected API is logged (`Found custom API: ...`, `Generated custom API: ... -> <file>`). Files from older versions (`<name>.cs` / `<name>.ts`) are removed by `ClearOutputDirectory` only if they carry the auto-generated header; otherwise delete them manually.
 
 ## Using generated APIs
